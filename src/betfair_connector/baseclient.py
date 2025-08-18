@@ -130,12 +130,12 @@ class BaseClient:
         """
         cert, key = None, None
         certs_path = os.environ["BETFAIR_CERTS_DIR"]
-        for file in os.listdir(certs_path):
+        for file in os.listdir():
             ext = os.path.splitext(file)[-1]
             if ext in [".crt", ".cert"]:
-                cert = os.path.join("certs", file)
+                cert = os.path.join(certs_path, file)
             elif ext == ".key":
-                key = os.path.join("certs", file)
+                key = os.path.join(certs_path, file)
         if cert and key:
             return (cert, key)
         msg = "Certificates not found in certs directory."
