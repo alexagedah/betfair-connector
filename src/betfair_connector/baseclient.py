@@ -130,7 +130,7 @@ class BaseClient:
         """
         cert, key = None, None
         certs_path = os.environ["BETFAIR_CERTS_DIR"]
-        for file in os.listdir():
+        for file in os.listdir(certs_path):
             ext = os.path.splitext(file)[-1]
             if ext in [".crt", ".cert"]:
                 cert = os.path.join(certs_path, file)
