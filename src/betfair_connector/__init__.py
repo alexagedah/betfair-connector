@@ -11,6 +11,7 @@ from .resources import (
     CurrentOrder,
     Event,
     EventResult,
+    EventType,
     PriceSize,
     Runner
 )

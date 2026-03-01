@@ -3,7 +3,6 @@ from .baseresource import BaseResource
 from .authresources import LoginResource, KeepAliveResource, LogoutResource
 
 from .bettingresources import (
-    EventTypeResult,
     CompetitionResult,
     TimeRangeResult,
     MarketTypeResult,
@@ -40,6 +39,8 @@ from .betting import (
     ExchangePrices,
     EventResult,
     Event,
+    EventType,
+    EventTypeResult,
     MarketBook,
     PriceSize,
     Runner

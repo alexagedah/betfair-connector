@@ -20,7 +20,7 @@ class Betting(BaseEndpoint):
         locale: str = None,
         session: requests.Session = None,
         lightweight: bool = None,
-    ) -> Union[list, List[resources.EventTypeResult]]:
+    ) -> List[resources.EventTypeResult]:
         """
         Returns a list of Event Types (i.e. Sports) associated with the markets
         selected by the MarketFilter.
@@ -30,7 +30,10 @@ class Betting(BaseEndpoint):
         :param requests.session session: Requests session object
         :param bool lightweight: If True will return dict not a resource
 
-        :rtype: list[resources.EventTypeResult]
+        Returns
+        -------
+            List of dictionaires contained data on Betfair Event Types 
+            (i.e. Sports)
         """
         params = clean_locals(locals())
         method = "%s%s" % (self.URI, "listEventTypes")
@@ -43,7 +46,7 @@ class Betting(BaseEndpoint):
         locale: str = None,
         session: requests.Session = None,
         lightweight: bool = None,
-    ) -> Union[list, List[resources.CompetitionResult]]:
+    ) -> list[resources.CompetitionResult]:
         """
         Returns a list of Competitions (i.e., World Cup 2013) associated with
         the markets selected by the MarketFilter.
@@ -66,7 +69,7 @@ class Betting(BaseEndpoint):
         granularity: str = "DAYS",
         session: requests.Session = None,
         lightweight: bool = None,
-    ) -> Union[list, List[resources.TimeRangeResult]]:
+    ) -> list[resources.TimeRangeResult]:
         """
         Returns a list of time ranges in the granularity specified in the
         request (i.e. 3PM to 4PM, Aug 14th to Aug 15th) associated with
@@ -114,7 +117,7 @@ class Betting(BaseEndpoint):
         locale: str = None,
         session: requests.Session = None,
         lightweight: bool = None,
-    ) -> Union[list, List[resources.MarketTypeResult]]:
+    ) -> list[resources.MarketTypeResult]:
         """
         Returns a list of market types (i.e. MATCH_ODDS, NEXT_GOAL) associated with
         the markets selected by the MarketFilter.
@@ -137,7 +140,7 @@ class Betting(BaseEndpoint):
         locale: str = None,
         session: requests.Session = None,
         lightweight: bool = None,
-    ) -> Union[list, List[resources.CountryResult]]:
+    ) -> list[resources.CountryResult]:
         """
         Returns a list of Countries associated with the markets selected by
         the MarketFilter.
@@ -160,7 +163,7 @@ class Betting(BaseEndpoint):
         locale: str = None,
         session: requests.Session = None,
         lightweight: bool = None,
-    ) -> Union[list, List[resources.VenueResult]]:
+    ) -> list[resources.VenueResult]:
         """
         Returns a list of Venues (i.e. Cheltenham, Ascot) associated with
         the markets selected by the MarketFilter.
@@ -182,11 +185,11 @@ class Betting(BaseEndpoint):
         filter: dict = market_filter(),
         market_projection: list = None,
         sort: str = None,
-        max_results: int = 1,
+        max_results: int = 1000,
         locale: str = None,
         session: requests.Session = None,
         lightweight: bool = None,
-    ) -> Union[list, List[resources.MarketCatalogue]]:
+    ) -> list[resources.MarketCatalogue]:
         """
         Returns a list of information about published (ACTIVE/SUSPENDED) markets
         that does not change (or changes very rarely).
@@ -269,7 +272,7 @@ class Betting(BaseEndpoint):
         locale: str = None,
         session: requests.Session = None,
         lightweight: bool = None,
-    ) -> Union[list, List[resources.MarketBook]]:
+    ) -> list[resources.MarketBook]:
         """
         Returns a list of dynamic data about a market and a specified runner.
         Dynamic data includes prices, the status of the market, the status of selections,
