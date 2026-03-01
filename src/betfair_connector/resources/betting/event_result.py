@@ -20,7 +20,8 @@ class Event(TypedDict):
         This is timezone in which the event is taking place.
     venue : str
     openDate : str
-        The scheduled start date and time of the event. This is Europe/London (GMT) by default
+        The scheduled start date and time of the event. This is Europe/London
+        (GMT) by default
     """
     id: str
     name: str
