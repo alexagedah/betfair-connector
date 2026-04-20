@@ -47,25 +47,24 @@ class BaseClient:
     """
     def __init__(
         self,
-        lightweight: bool = False,
         session: requests.Session = None,
+        lightweight: bool = True,
     ) -> None:
         """
         Initialize the BaseClient object for API operations with authentication and session management.
 
         Parameters
         ----------
-        lightweight : bool, optional
-            If True, the endpoints will return a raw dictionary instead of a
-            resource, improving performance (default is False).
         session : requests.Session, optional
             An optional requests session object. If not provided, a new session
             will be created (default is None).
+        lightweight : bool, optional
+            Accepted for backward compatibility. Ignored — endpoints always
+            return plain dictionaries (TypedDicts).
         """
         self.username = os.environ["BETFAIR_USERNAME"]
         self.password = os.environ["BETFAIR_PASSWORD"]
         self.app_key = os.environ["BETFAIR_API_KEY"]
-        self.lightweight = lightweight
         self.session = session if session else requests
         self._login_time = None
         self.session_token = None

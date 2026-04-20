@@ -1,47 +1,42 @@
 """
 The current_orders.py module
 """
-# Imports
-# Standard Library
-from typing import Any, Literal, Required, TypedDict
-# Local
+from typing import Literal, TypedDict
+
 from .price_size import PriceSize
+
 
 class CurrentOrder(TypedDict, total=False):
     """
-    Represents the current state of a market order on Betfair.
-    
+    A dictionary type representing the current state of a market order.
+
     Attributes
     ----------
     betId : str
-        The bet ID of the original place order.
+        The bet id of the original place order.
     marketId : str
         The market id the order is for.
     selectionId : int
         The selection id the order is for.
     handicap : float
-        The handicap associated with the runner in case of Asian handicap markets,
-        null otherwise.
+        The handicap associated with the runner (Asian handicap markets).
     priceSize : PriceSize
         The price and size details of the order.
     bspLiability : float
-        Not to be confused with size. This is the liability of a given BSP bet.
-    side : Literal["BACK","LAY"]
-        The side of the bet, either 'BACK' or 'LAY'.
-    status : Literal["EXECUTABLE","EXECUTION_COMPLETE"]
-        Either EXECUTABLE (an unmatched amount remains) or EXECUTION_COMPLETE
-        (no unmatched amount remains).
-    persistenceType : Literal["LAPSE","PERSIST"]
-        What to do with the order at turn-in-play. Lapse cancels the order
-        automatically when the market is turned in play if the bet is unmatched.
-        Persist persists the unmathed oredr to in-play
-    orderType : Literal["LIMIT","LIMIT_ON_CLOSE","MARKET_ON_CLOSE"]
-        BSP Order type.
+        The liability of a BSP bet. Not the same as ``size``.
+    side : Literal["BACK", "LAY"]
+        The side of the bet.
+    status : Literal["EXECUTABLE", "EXECUTION_COMPLETE"]
+        ``EXECUTABLE`` means an unmatched amount remains. ``EXECUTION_COMPLETE``
+        means no unmatched amount remains.
+    persistenceType : Literal["LAPSE", "PERSIST", "MARKET_ON_CLOSE"]
+        What to do with the order at turn-in-play.
+    orderType : Literal["LIMIT", "LIMIT_ON_CLOSE", "MARKET_ON_CLOSE"]
+        The order type.
     placedDate : str
-        The date, to the second, the bet was placed (ISO 8601 format).
-    matchedDate: str
-        The date, to the second, of the last matched bet fragment
-        (ISO 8601 format)
+        The date, to the second, the bet was placed (ISO 8601).
+    matchedDate : str
+        The date, to the second, of the last matched fragment (ISO 8601).
     averagePriceMatched : float
         The average price at which the bet was matched.
     sizeMatched : float
@@ -51,28 +46,30 @@ class CurrentOrder(TypedDict, total=False):
     sizeLapsed : float
         The size of the bet that has lapsed.
     sizeCancelled : float
-        The size of the bet that has been canceled.
+        The size of the bet that has been cancelled.
     sizeVoided : float
         The size of the bet that has been voided.
-    regulatorAuthCode : str
     regulatorCode : str
-        The regulator code for the market (e.g., 'GIBRALTAR REGULATOR').
+        The regulator code for the market (e.g. ``"GIBRALTAR REGULATOR"``).
+    regulatorAuthCode : str
+        The regulator authorisation code.
     customerOrderRef : str
-    sourceIdKey : str
-    sourceIdDescription : str
+        The per-instruction customer reference, if supplied at placement.
+    customerStrategyRef : str
+        The per-request customer strategy reference, if supplied at placement.
     """
-    betId: Required[str]
-    marketId: Required[str]
-    selectionId: Required[int]
-    handicap: Required[float]
-    priceSize: Required[PriceSize]
-    bspLiability: Required[float]
-    side: Required[Literal["BACK", "LAY"]]
-    status: Required[Literal["EXECUTABLE", "EXECUTION_COMPLETE"]]
-    persistenceType: Required[Literal["LAPSE", "PERSIST"]]
-    orderType: Required[Literal["LIMIT", "LIMIT_ON_CLOSE", "MARKET_ON_CLOSE"]]
-    placedDate: Required[str]
-    matchedDate: Required[str]
+    betId: str
+    marketId: str
+    selectionId: int
+    handicap: float
+    priceSize: PriceSize
+    bspLiability: float
+    side: Literal["BACK", "LAY"]
+    status: Literal["EXECUTABLE", "EXECUTION_COMPLETE"]
+    persistenceType: Literal["LAPSE", "PERSIST", "MARKET_ON_CLOSE"]
+    orderType: Literal["LIMIT", "LIMIT_ON_CLOSE", "MARKET_ON_CLOSE"]
+    placedDate: str
+    matchedDate: str
     averagePriceMatched: float
     sizeMatched: float
     sizeRemaining: float
@@ -80,15 +77,21 @@ class CurrentOrder(TypedDict, total=False):
     sizeCancelled: float
     sizeVoided: float
     regulatorCode: str
+    regulatorAuthCode: str
+    customerOrderRef: str
+    customerStrategyRef: str
 
-class CurrentOrderSummaryReport(TypedDict):
+
+class CurrentOrderSummaryReport(TypedDict, total=False):
     """
-    A dictionary type representing your current orders on Betfair
+    A dictionary type representing your current orders on Betfair.
 
     Attributes
     ----------
     currentOrders : list[CurrentOrder]
+        The list of current orders returned. Always a list (possibly empty).
     moreAvailable : bool
+        Whether more orders are available beyond this page.
     """
     currentOrders: list[CurrentOrder]
     moreAvailable: bool

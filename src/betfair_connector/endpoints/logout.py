@@ -1,9 +1,8 @@
 import time
 import requests
-from typing import Union
 
 from .baseendpoint import BaseEndpoint
-from ..resources import LogoutResource
+from .. import resources
 from ..exceptions import LogoutError, APIError, InvalidResponse
 from ..utils import check_status_code
 from ..compat import json
@@ -17,15 +16,14 @@ class Logout(BaseEndpoint):
     _error = LogoutError
 
     def __call__(
-        self, session: requests.Session = None, lightweight: bool = None
-    ) -> Union[dict, LogoutResource]:
+        self, session: requests.Session = None
+    ) -> resources.LogoutResponse:
         """
         Makes logout request.
 
         :param requests.session session: Requests session object
-        :param bool lightweight: If True will return dict not a resource
 
-        :rtype: LogoutResource
+        :rtype: resources.LogoutResponse
         """
         (response, response_json, elapsed_time) = self.request(session=session)
         self.client.client_logout()
@@ -33,7 +31,7 @@ class Logout(BaseEndpoint):
 
     def request(
         self, method: str = None, params: dict = None, session: requests.Session = None
-    ) -> (dict, float):
+    ) -> tuple[requests.Response, dict, float]:
         session = session or self.client.session
         time_sent = time.time()
         try:

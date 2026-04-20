@@ -1,5 +1,4 @@
 import requests
-from typing import Union, List
 
 from .baseendpoint import BaseEndpoint
 from .. import resources
@@ -18,7 +17,7 @@ class Account(BaseEndpoint):
     def get_account_funds(
         self,
         wallet: str = None,
-        session: requests.Session = None
+        session: requests.Session = None,
     ) -> resources.AccountFunds:
         """
         Get available to bet amount.
@@ -26,9 +25,7 @@ class Account(BaseEndpoint):
         :param str wallet: Name of the wallet in question
         :param requests.session session: Requests session object
 
-        Returns
-        -------
-        resources.AccountFunds
+        :rtype: resources.AccountFunds
         """
         params = clean_locals(locals())
         method = "%s%s" % (self.URI, "getAccountFunds")
@@ -36,14 +33,14 @@ class Account(BaseEndpoint):
         return self.process_response(response_json)
 
     def get_account_details(
-        self, session: requests.Session = None, lightweight: bool = None
-    ) -> Union[dict, resources.AccountDetails]:
+        self,
+        session: requests.Session = None,
+    ) -> resources.AccountDetails:
         """
-        Returns the details relating your account, including your discount
+        Returns the details relating to your account, including your discount
         rate and Betfair point balance.
 
         :param requests.session session: Requests session object
-        :param bool lightweight: If True will return dict not a resource
 
         :rtype: resources.AccountDetails
         """
@@ -61,21 +58,22 @@ class Account(BaseEndpoint):
         include_item: str = None,
         wallet: str = None,
         session: requests.Session = None,
-        lightweight: bool = None,
-    ) -> Union[dict, resources.AccountStatementResult]:
+    ) -> resources.AccountStatementReport:
         """
         Get account statement.
 
-        :param str locale: The language to be used where applicable.
-        :param int from_record: Specifies the first record that will be returned
-        :param int record_count: Specifies the maximum number of records to be returned.
-        :param dict item_date_range: Return items with an itemDate within this date range.
-        :param str include_item: Which items to include, if not specified then defaults to ALL.
-        :param str wallet: Which wallet to return statementItems for.
+        :param str locale: The language to be used where applicable
+        :param int from_record: Specifies the first record that will be
+        returned
+        :param int record_count: Specifies the maximum number of records to be
+        returned
+        :param dict item_date_range: Return items with an ``itemDate`` within
+        this date range
+        :param str include_item: Which items to include; defaults to ALL
+        :param str wallet: Which wallet to return statementItems for
         :param requests.session session: Requests session object
-        :param bool lightweight: If True will return dict not a resource
 
-        :rtype: resources.AccountStatementResult
+        :rtype: resources.AccountStatementReport
         """
         params = clean_locals(locals())
         method = "%s%s" % (self.URI, "getAccountStatement")
@@ -86,14 +84,13 @@ class Account(BaseEndpoint):
         self,
         from_currency: str = None,
         session: requests.Session = None,
-        lightweight: bool = None,
-    ) -> Union[dict, List[resources.CurrencyRate]]:
+    ) -> list[resources.CurrencyRate]:
         """
-        Returns a list of currency rates based on given currency
+        Returns a list of currency rates based on the given currency.
 
-        :param str from_currency: The currency from which the rates are computed
+        :param str from_currency: The currency from which the rates are
+        computed
         :param requests.session session: Requests session object
-        :param bool lightweight: If True will return dict not a resource
 
         :rtype: list[resources.CurrencyRate]
         """
@@ -101,19 +98,6 @@ class Account(BaseEndpoint):
         method = "%s%s" % (self.URI, "listCurrencyRates")
         (response, response_json, elapsed_time) = self.request(method, params, session)
         return self.process_response(response_json)
-
-    def transfer_funds(self, session: requests.Session = None) -> None:
-        """
-        Transfer funds between the UK Exchange and other wallets
-
-        :param requests.session session: Requests session object
-
-        :rtype: resources.TransferFunds
-        """
-        raise DeprecationWarning(
-            "As of 20/09/2016 AUS wallet has been removed, function still available for when "
-            "accounts are added in 2017."
-        )
 
     @property
     def url(self) -> str:

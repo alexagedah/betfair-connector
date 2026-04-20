@@ -1,9 +1,8 @@
 import time
 import requests
-from typing import Union
 
 from .baseendpoint import BaseEndpoint
-from ..resources import KeepAliveResource
+from .. import resources
 from ..exceptions import KeepAliveError, APIError, InvalidResponse
 from ..utils import check_status_code
 from ..compat import json
@@ -17,15 +16,14 @@ class KeepAlive(BaseEndpoint):
     _error = KeepAliveError
 
     def __call__(
-        self, session: requests.Session = None, lightweight: bool = None
-    ) -> Union[dict, KeepAliveResource]:
+        self, session: requests.Session = None
+    ) -> resources.KeepAliveResponse:
         """
         Makes keep alive request.
 
         :param requests.session session: Requests session object
-        :param bool lightweight: If True will return dict not a resource
 
-        :rtype: KeepAliveResource
+        :rtype: resources.KeepAliveResponse
         """
         (response, response_json, elapsed_time) = self.request(session=session)
         self.client.set_session_token(response_json.get("token"))
@@ -33,7 +31,7 @@ class KeepAlive(BaseEndpoint):
 
     def request(
         self, method: str = None, params: dict = None, session: requests.Session = None
-    ) -> (dict, float):
+    ) -> tuple[requests.Response, dict, float]:
         session = session or self.client.session
         time_sent = time.time()
         try:

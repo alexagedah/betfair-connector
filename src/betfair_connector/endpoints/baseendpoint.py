@@ -9,7 +9,6 @@ from ..baseclient import BaseClient
 from ..exceptions import APIError, InvalidResponse
 from ..utils import check_status_code
 from ..compat import json
-from ..resources import BaseResource
 
 logger = logging.getLogger(__name__)
 
