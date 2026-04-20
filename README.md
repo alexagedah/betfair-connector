@@ -107,6 +107,12 @@ Layout under [src/betfair_connector/resources/](src/betfair_connector/resources/
 
 The top-level [__init__.py](src/betfair_connector/__init__.py) re-exports a curated subset used as type annotations by callers: `Event`, `EventResult`, `EventType`, `ClearedOrderSummary`, `ClearedOrderSummaryReport`, `CurrentOrder`, `CurrentOrderSummaryReport`, `MarketBook`, `ExchangePrices`, `PriceSize`, `Runner`.
 
+## Other modules
+
+- [enums.py](src/betfair_connector/enums.py) — Enum constants for Betfair error codes (`ApingException`, `ExecutionReportErrorCode`, `InstructionReportErrorCode`), login exceptions (`LoginExceptions`), market status, and streaming protocol enums. Used internally for error handling and response interpretation.
+- [metadata.py](src/betfair_connector/metadata.py) — Betfair API rate limits and request weight constants (transaction limits, order limits, market data request weights, currency parameters). Reference data from the [Betfair developer docs](https://developer.betfair.com/exchange-api/).
+- [processing.py](src/betfair_connector/processing.py) — `format_timestamp_column(df, column_name)` — formats a DataFrame timestamp column to `%Y-%m-%d %H:%M:%S` string format. This is the canonical timestamp formatter used by callers before uploading data to the database.
+
 ## Exceptions
 
 All custom exceptions live in [exceptions.py](src/betfair_connector/exceptions.py) and inherit from `BetfairError`:
