@@ -1,11 +1,14 @@
+import logging
 import time
 import requests
 
 from .baseendpoint import BaseEndpoint
 from .. import resources
-from ..exceptions import LogoutError, APIError, InvalidResponse
+from ..exceptions import BetfairError, LogoutError, APIError, InvalidResponse
 from ..utils import check_status_code
 from ..compat import json
+
+logger = logging.getLogger(__name__)
 
 
 class Logout(BaseEndpoint):
@@ -17,15 +20,22 @@ class Logout(BaseEndpoint):
 
     def __call__(
         self, session: requests.Session = None
-    ) -> resources.LogoutResponse:
+    ) -> resources.LogoutResponse | None:
         """
-        Makes logout request.
+        Makes logout request. If the request fails due to a transient
+        server error, the failure is logged and None is returned instead
+        of raising — the session will expire on its own.
 
         :param requests.session session: Requests session object
 
-        :rtype: resources.LogoutResponse
+        :rtype: resources.LogoutResponse | None
         """
-        (response, response_json, elapsed_time) = self.request(session=session)
+        try:
+            (response, response_json, elapsed_time) = self.request(session=session)
+        except BetfairError as e:
+            logger.warning("Logout request failed: %s. Session will expire on its own.", e)
+            self.client.client_logout()
+            return None
         self.client.client_logout()
         return self.process_response(response_json)
 
